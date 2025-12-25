@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Les adjectifs possessifs – 6e AEP</title>
+
+<style>
+body{
+  font-family: "Comic Sans MS", Arial, sans-serif;
+  background: linear-gradient(to right,#dff9fb,#c7ecee);
+  margin:0;
+  padding:20px;
+}
+
+h1{
+  text-align:center;
+  background:#f9ca24;
+  padding:15px;
+  border-radius:15px;
+  color:#2d3436;
+}
+
+.tabs{
+  display:flex;
+  justify-content:center;
+  margin:20px 0;
+}
+
+.tab{
+  background:#6c5ce7;
+  color:white;
+  padding:12px 25px;
+  margin:5px;
+  border-radius:25px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.tab.active{
+  background:#341f97;
+}
+
+.content{
+  display:none;
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 0 10px rgba(0,0,0,0.15);
+}
+
+.content.active{display:block;}
+
+.section{
+  background:#f1f2f6;
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+
+.section h2{color:#0984e3;}
+
+img{
+  max-width:140px;
+  margin:10px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  border:2px solid #6c5ce7;
+  padding:8px;
+  text-align:center;
+}
+
+th{
+  background:#6c5ce7;
+  color:white;
+}
+
+.exercise{
+  background:#ffeaa7;
+  padding:12px;
+  border-radius:12px;
+  margin-bottom:10px;
+}
+
+.question{
+  background:#dff9fb;
+  padding:10px;
+  border-radius:10px;
+  margin-bottom:8px;
+}
+
+.correct{color:green;font-weight:bold;}
+.incorrect{color:red;font-weight:bold;}
+
+#timer{
+  background:#fab1a0;
+  padding:12px;
+  border-radius:15px;
+  text-align:center;
+  font-size:20px;
+  font-weight:bold;
+  color:#2d3436;
+}
+
+button{
+  background:#00b894;
+  color:white;
+  border:none;
+  padding:10px 25px;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+}
+</style>
+
+<script>
+let time=600,started=false,interval;
+
+function openTab(tab){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.content').forEach(c=>c.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+  document.getElementById(tab+'-content').classList.add('active');
+  if(tab==="eval"&&!started){startTimer();started=true;}
+}
+
+function startTimer(){
+  interval=setInterval(()=>{
+    let m=Math.floor(time/60),s=time%60;
+    document.getElementById("timer").innerHTML=
+      "⏱ Temps restant : "+m+" min "+s+" s";
+    if(time<=0){
+      clearInterval(interval);
+      document.getElementById("timer").innerHTML="⛔ Temps écoulé !";
+    }
+    time--;
+  },1000);
+}
+
+function corriger(){
+  const r={q1:"mon",q2:"ma",q3:"mes",q4:"son",q5:"sa",
+           q6:"ses",q7:"notre",q8:"nos",q9:"leur",q10:"leurs",
+           q11:"ton",q12:"ta",q13:"tes",q14:"votre",q15:"vos"};
+  let score=0;
+  for(let q in r){
+    let c=document.querySelector(`input[name="${q}"]:checked`);
+    let z=document.getElementById(q+"r");
+    if(c&&c.value===r[q]){
+      z.innerHTML="✔";z.className="correct";score++;
+    }else{
+      z.innerHTML="✘ ("+r[q]+")";z.className="incorrect";
+    }
+  }
+  document.getElementById("score").innerHTML="🎉 Score : "+score+"/15";
+}
+</script>
+</head>
+
+<body>
+
+<h1>🌟 Les adjectifs possessifs – 6e AEP 🌟</h1>
+
+<div class="tabs">
+  <div class="tab active" id="lesson" onclick="openTab('lesson')">📘 La leçon</div>
+  <div class="tab" id="eval" onclick="openTab('eval')">📝 Évaluation</div>
+</div>
+
+<!-- LA LEÇON -->
+<div class="content active" id="lesson-content">
+
+<div class="section">
+<h2>1️⃣ Mise en situation</h2>
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Schoolbag.png">
+<p><b>Q:</b> À qui est ce cartable ?<br><b>R:</b> C’est <b>mon</b> cartable.</p>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Pencil_case.png">
+<p><b>Q:</b> À qui est cette trousse ?<br><b>R:</b> C’est <b>ma</b> trousse.</p>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/89/Notebook_icon.png">
+<p><b>Q:</b> À qui sont ces cahiers ?<br><b>R:</b> Ce sont <b>mes</b> cahiers.</p>
+</div>
+
+<div class="section">
+<h2>2️⃣ Observation</h2>
+<ul>
+<li><b>Son</b> stylo est bleu.</li>
+<li><b>Sa</b> règle est cassée.</li>
+<li><b>Ses</b> crayons sont longs.</li>
+<li><b>Notre</b> école est grande.</li>
+<li><b>Leur</b> classe est propre.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>3️⃣ La règle</h2>
+<table>
+<tr><th>Personne</th><th>Masculin</th><th>Féminin</th><th>Pluriel</th></tr>
+<tr><td>je</td><td>mon</td><td>ma</td><td>mes</td></tr>
+<tr><td>tu</td><td>ton</td><td>ta</td><td>tes</td></tr>
+<tr><td>il/elle</td><td>son</td><td>sa</td><td>ses</td></tr>
+<tr><td>nous</td><td>notre</td><td>-</td><td>nos</td></tr>
+<tr><td>vous</td><td>votre</td><td>-</td><td>vos</td></tr>
+<tr><td>ils/elles</td><td>leur</td><td>-</td><td>leurs</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>4️⃣ Exercices</h2>
+
+<div class="exercise"><b>A. Choisir la bonne réponse (4)</b>
+<ol>
+<li>___ cartable est neuf.</li>
+<li>___ trousse est rouge.</li>
+<li>___ cahiers sont propres.</li>
+<li>___ école est grande.</li>
+</ol></div>
+
+<div class="exercise"><b>B. Relier (4)</b><br>
+Mon cartable → je<br>
+Ta trousse → tu<br>
+Notre école → nous<br>
+Leur classe → ils
+</div>
+
+<div class="exercise"><b>C. Transformer (4)</b>
+<ol>
+<li>Le cartable de Ali → ___ cartable</li>
+<li>La trousse de Sara → ___ trousse</li>
+<li>Les cahiers de nous → ___ cahiers</li>
+<li>Les livres de vous → ___ livres</li>
+</ol></div>
+
+</div>
+</div>
+
+<!-- ONGLET ÉVALUATION -->
+<div class="content" id="eval-content">
+
+<h2 style="text-align:center;">📝 Évaluation (10 minutes)</h2>
+<div id="timer">⏱ Temps restant : 10 min</div>
+
+<div class="question">1. C’est ___ cartable.
+<input type="radio" name="q1" value="mon"> mon
+<input type="radio" name="q1" value="ma"> ma
+<input type="radio" name="q1" value="mes"> mes
+<span id="q1r"></span></div>
+
+<div class="question">2. ___ trousse est rouge.
+<input type="radio" name="q2" value="ma"> ma
+<input type="radio" name="q2" value="mon"> mon
+<input type="radio" name="q2" value="mes"> mes
+<span id="q2r"></span></div>
+
+<div class="question">3. Voilà ___ cahiers.
+<input type="radio" name="q3" value="mes"> mes
+<input type="radio" name="q3" value="ma"> ma
+<input type="radio" name="q3" value="mon"> mon
+<span id="q3r"></span></div>
+
+<div class="question">4. ___ stylo est bleu.
+<input type="radio" name="q4" value="son"> son
+<input type="radio" name="q4" value="sa"> sa
+<input type="radio" name="q4" value="ses"> ses
+<span id="q4r"></span></div>
+
+<div class="question">5. ___ règle est cassée.
+<input type="radio" name="q5" value="sa"> sa
+<input type="radio" name="q5" value="son"> son
+<input type="radio" name="q5" value="ses"> ses
+<span id="q5r"></span></div>
+
+<div class="question">6. ___ crayons sont longs.
+<input type="radio" name="q6" value="ses"> ses
+<input type="radio" name="q6" value="son"> son
+<input type="radio" name="q6" value="sa"> sa
+<span id="q6r"></span></div>
+
+<div class="question">7. ___ école est grande. (nous)
+<input type="radio" name="q7" value="notre"> notre
+<input type="radio" name="q7" value="nos"> nos
+<input type="radio" name="q7" value="leur"> leur
+<span id="q7r"></span></div>
+
+<div class="question">8. ___ livres sont nouveaux.
+<input type="radio" name="q8" value="nos"> nos
+<input type="radio" name="q8" value="notre"> notre
+<input type="radio" name="q8" value="leurs"> leurs
+<span id="q8r"></span></div>
+
+<div class="question">9. ___ classe est propre.
+<input type="radio" name="q9" value="leur"> leur
+<input type="radio" name="q9" value="leurs"> leurs
+<input type="radio" name="q9" value="nos"> nos
+<span id="q9r"></span></div>
+
+<div class="question">10. ___ cahiers sont rangés.
+<input type="radio" name="q10" value="leurs"> leurs
+<input type="radio" name="q10" value="leur"> leur
+<input type="radio" name="q10" value="nos"> nos
+<span id="q10r"></span></div>
+
+<div class="question">11. C’est ___ stylo. (tu)
+<input type="radio" name="q11" value="ton"> ton
+<input type="radio" name="q11" value="ta"> ta
+<input type="radio" name="q11" value="tes"> tes
+<span id="q11r"></span></div>
+
+<div class="question">12. ___ gomme est petite. (tu)
+<input type="radio" name="q12" value="ta"> ta
+<input type="radio" name="q12" value="ton"> ton
+<input type="radio" name="q12" value="tes"> tes
+<span id="q12r"></span></div>
+
+<div class="question">13. ___ crayons sont courts. (tu)
+<input type="radio" name="q13" value="tes"> tes
+<input type="radio" name="q13" value="ton"> ton
+<input type="radio" name="q13" value="ta"> ta
+<span id="q13r"></span></div>
+
+<div class="question">14. ___ classe est grande. (vous)
+<input type="radio" name="q14" value="votre"> votre
+<input type="radio" name="q14" value="vos"> vos
+<input type="radio" name="q14" value="leur"> leur
+<span id="q14r"></span></div>
+
+<div class="question">15. ___ livres sont intéressants. (vous)
+<input type="radio" name="q15" value="vos"> vos
+<input type="radio" name="q15" value="votre"> votre
+<input type="radio" name="q15" value="nos"> nos
+<span id="q15r"></span></div>
+
+<button onclick="corriger()">✅ Corriger</button>
+<p id="score"></p>
+
+</div>
+
+</body>
+</html>
